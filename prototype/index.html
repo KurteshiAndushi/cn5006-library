@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="el">
+
+<head>
+  <meta charset="utf-8">
+  <!-- meta viewport: swsth apeikonish se kinhta (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Δημοτική Βιβλιοθήκη</title>
+  <link rel="icon" href="pictures/logo.svg" type="image/svg+xml">
+  <!-- Bulma: CSS framework gia responsive diataksh (columns, navbar, forms) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <!-- Leaflet: ekswterikh vivliothhkh JavaScript gia ton xarth -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <!-- Ta scripts me defer ektelountai afou diavastei olo to HTML -->
+  <script src="assets/js/public-nav.js" defer></script>
+  <script src="assets/js/map.js" defer></script>
+  <script src="assets/js/account.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== Navbar dhmosias selidas ===== -->
+  <nav class="navbar is-link" aria-label="Κύρια πλοήγηση">
+    <div class="navbar-brand">
+      <a class="navbar-item has-text-weight-bold" href="index.html">
+        <img src="pictures/logo.svg" alt="" width="28" height="28">
+        <span class="ml-2">Δημοτική Βιβλιοθήκη</span>
+      </a>
+      <button type="button" class="navbar-burger" aria-label="Μενού" aria-expanded="false" aria-controls="public-menu">
+        <span></span><span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="public-menu" class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item" href="#about">Η βιβλιοθήκη</a>
+        <a class="navbar-item" href="#services">Υπηρεσίες</a>
+        <a class="navbar-item" href="#location">Τοποθεσία</a>
+      </div>
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <div class="buttons">
+            <a class="button is-light" href="#login" data-show-tab="login">Σύνδεση</a>
+            <a class="button is-warning" href="#register" data-show-tab="register">Εγγραφή</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero is-link is-medium">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-vcentered">
+          <div class="column is-6">
+            <p class="subtitle is-6 has-text-warning has-text-weight-bold">ΚΑΛΩΣ ΗΡΘΑΤΕ</p>
+            <h1 class="title is-2">Η Δημοτική Βιβλιοθήκη της πόλης σας</h1>
+            <p class="subtitle">Χιλιάδες βιβλία, αναγνωστήριο, παιδική γωνιά και ψηφιακές υπηρεσίες.
+              Γίνετε μέλος και κάντε κράτηση βιβλίων online.</p>
+            <div class="buttons">
+              <a class="button is-warning is-medium" href="#register" data-show-tab="register">Εγγραφή</a>
+              <a class="button is-light is-outlined is-medium" href="#login" data-show-tab="login">Σύνδεση</a>
+            </div>
+          </div>
+          <div class="column is-6">
+            <img class="rounded-img" src="pictures/library-hero.svg" alt="Ράφια με βιβλία της βιβλιοθήκης" width="520" height="380">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===== H vivliothhkh ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="columns is-vcentered">
+          <div class="column is-7">
+            <h2 class="title">Η βιβλιοθήκη</h2>
+            <p class="mb-3">Η Δημοτική Βιβλιοθήκη λειτουργεί ως ανοιχτός χώρος μάθησης και πολιτισμού για όλους
+              τους κατοίκους. Η συλλογή περιλαμβάνει λογοτεχνία, παιδικά βιβλία, ιστορία και πληροφορική
+              και εμπλουτίζεται κάθε χρόνο με νέους τίτλους.</p>
+            <p>Τα μέλη βλέπουν τον κατάλογο, κάνουν κράτηση σε διαθέσιμα αντίτυπα και παρακολουθούν τους
+              δανεισμούς τους. Οι βιβλιοθηκονόμοι διαχειρίζονται τον κατάλογο, τις κρατήσεις και τους
+              δανεισμούς από την ίδια εφαρμογή.</p>
+          </div>
+          <div class="column is-5">
+            <figure class="image">
+              <img class="rounded-img" src="pictures/reading-room.svg" alt="Το αναγνωστήριο της βιβλιοθήκης" width="480" height="320" loading="lazy">
+            </figure>
+            <p class="has-text-centered has-text-grey is-size-7 mt-2">Το αναγνωστήριο</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Uphresies ===== -->
+    <section class="section has-background-light" id="services">
+      <div class="container">
+        <h2 class="title">Υπηρεσίες</h2>
+        <!-- fixed-grid: 1 sthlh sto kinhto, 3 sthles ston upologisth -->
+        <div class="fixed-grid has-1-cols-mobile has-3-cols-tablet">
+          <div class="grid">
+            <div class="cell box">
+              <img src="pictures/books-icon.svg" alt="" width="56" height="56">
+              <p class="title is-5 mt-3">Δανεισμός βιβλίων</p>
+              <p>Δανεισμός έως 14 ημέρες με δυνατότητα online κράτησης.</p>
+            </div>
+            <div class="cell box">
+              <img src="pictures/kids-icon.svg" alt="" width="56" height="56">
+              <p class="title is-5 mt-3">Παιδική γωνιά</p>
+              <p>Παιδικά βιβλία και εργαστήρια ανάγνωσης κάθε Σάββατο.</p>
+            </div>
+            <div class="cell box">
+              <img src="pictures/digital-icon.svg" alt="" width="56" height="56">
+              <p class="title is-5 mt-3">Ψηφιακές υπηρεσίες</p>
+              <p>Υπολογιστές και δωρεάν Wi-Fi για όλους τους επισκέπτες.</p>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <p class="title is-5">Ωράριο λειτουργίας</p>
+          <table class="table is-fullwidth">
+            <tbody>
+              <tr><th>Δευτέρα - Παρασκευή</th><td class="has-text-right">08:30 - 20:00</td></tr>
+              <tr><th>Σάββατο</th><td class="has-text-right">09:00 - 14:00</td></tr>
+              <tr><th>Κυριακή</th><td class="has-text-right">Κλειστά</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Topothesia / xarths Leaflet ===== -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="columns">
+          <div class="column is-4">
+            <h2 class="title">Πού θα μας βρείτε</h2>
+            <p><strong>Διεύθυνση:</strong> Λεωφόρος Παιδείας 25, Αθήνα</p>
+            <p><strong>Τηλέφωνο:</strong> 210 000 0000</p>
+            <p><strong>Email:</strong> info@library.gr</p>
+          </div>
+          <div class="column is-8">
+            <!-- O xarths dhmiourgeitai apo to assets/js/map.js -->
+            <div id="library-map" class="library-map" role="region" aria-label="Χάρτης με τη θέση της βιβλιοθήκης"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sundesh / Eggrafh (enallagh me tabs, xwris nea selida) ===== -->
+    <section class="section has-background-light" id="account">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-7-tablet is-6-desktop">
+            <div class="box">
+              <div class="tabs is-boxed is-fullwidth">
+                <ul>
+                  <li id="tab-login" class="is-active"><a href="#login" data-show-tab="login">Σύνδεση</a></li>
+                  <li id="tab-register"><a href="#register" data-show-tab="register">Εγγραφή</a></li>
+                </ul>
+              </div>
+
+              <!-- Forma sundeshs -->
+              <div id="login-panel">
+                <form id="login-form">
+                  <div class="field">
+                    <label class="label" for="login-email">Email</label>
+                    <div class="control">
+                      <input class="input" type="email" id="login-email" name="email" required maxlength="190" autocomplete="username">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="login-password">Password</label>
+                    <div class="control">
+                      <input class="input" type="password" id="login-password" name="password" required autocomplete="current-password">
+                    </div>
+                  </div>
+                  <button type="submit" class="button is-link is-fullwidth" id="login-button">Σύνδεση</button>
+                </form>
+                <p class="notification is-hidden mt-4" id="login-result" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Forma eggrafhs (arxika krufh) -->
+              <div id="register-panel" class="is-hidden">
+                <form id="register-form">
+                  <div class="field">
+                    <label class="label" for="username">Username</label>
+                    <div class="control">
+                      <input class="input" id="username" name="username" required minlength="3" maxlength="50"
+                        pattern="[A-Za-z0-9_.]{3,50}" autocomplete="username" placeholder="π.χ. andi_k">
+                    </div>
+                    <p class="help">3-50 χαρακτήρες: λατινικά γράμματα, αριθμοί, _ και .</p>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="email">Email</label>
+                    <div class="control">
+                      <input class="input" type="email" id="email" name="email" required maxlength="190" autocomplete="email" placeholder="andi@example.gr">
+                    </div>
+                  </div>
+                  <div class="columns mb-0">
+                    <div class="column field">
+                      <label class="label" for="password">Password</label>
+                      <div class="control">
+                        <input class="input" type="password" id="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password">
+                      </div>
+                      <p class="help">Τουλάχιστον 12 χαρακτήρες.</p>
+                    </div>
+                    <div class="column field">
+                      <label class="label" for="password_confirm">Επιβεβαίωση password</label>
+                      <div class="control">
+                        <input class="input" type="password" id="password_confirm" name="password_confirm" required autocomplete="new-password">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="role_id">Ρόλος</label>
+                    <div class="control">
+                      <div class="select is-fullwidth">
+                        <select id="role_id" name="role_id" required>
+                          <option value="">-- Επιλέξτε ρόλο --</option>
+                          <option value="1">Μέλος</option>
+                          <option value="2">Βιβλιοθηκονόμος</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Emfanizetai mono afou epilegei rolos (change event sto account.js) -->
+                  <div class="field is-hidden" id="code-field">
+                    <label class="label" for="registration_code" id="code-label">Ειδικός κωδικός εγγραφής</label>
+                    <div class="control">
+                      <input class="input" id="registration_code" name="registration_code" maxlength="20" autocomplete="off">
+                    </div>
+                    <p class="help">Τον κωδικό τον δίνει η Διεύθυνση της βιβλιοθήκης.</p>
+                  </div>
+                  <button type="submit" class="button is-warning is-fullwidth" id="register-button">Δημιουργία λογαριασμού</button>
+                </form>
+                <p class="notification is-hidden mt-4" id="register-result" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer has-text-centered py-5">
+    Δημοτική Βιβλιοθήκη · Λεωφόρος Παιδείας 25, Αθήνα · CN5006 Μέρος Α΄
+  </footer>
+</body>
+
+</html>

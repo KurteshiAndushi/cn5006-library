@@ -1,0 +1,35 @@
+/* app.css: ligoi dikoi mas kanones panw apo to Bulma.
+   To Bulma kanei hdh responsive th diataksh (columns, fixed-grid, navbar). */
+
+:root { color-scheme: light; }
+
+body { min-height: 100vh; background: #f5f7fb; display: flex; flex-direction: column; }
+main { flex: 1; } /* to footer menei panta sto katw meros */
+
+html { scroll-behavior: smooth; }
+
+.box { border: 1px solid #e7eaf0; box-shadow: 0 5px 20px rgba(30, 45, 80, .045); }
+
+.rounded-img { border-radius: 12px; margin: 0 auto; }
+
+/* O xarths xreiazetai upsos, alliws to Leaflet den fainetai. */
+.library-map { height: 380px; width: 100%; border-radius: 12px; z-index: 1; }
+
+/* Oi kartes tou menou sto dashboard */
+.menu-card { display: block; color: inherit; transition: transform .15s; }
+.menu-card:hover { transform: translateY(-3px); }
+.grid .box { margin-bottom: 0; } /* to keno anamesa stis kartes to dinei to grid */
+
+.forbidden-box { max-width: 560px; margin: 2rem auto; border-top: 6px solid #f14668; }
+
+/* Media query: se othones ews 768px (kinhta) mikrotera kena kai xamhloteros xarths. */
+@media screen and (max-width: 768px) {
+  .section { padding: 2rem 1rem; }
+  .hero-body { padding: 2rem 1rem; }
+  .library-map { height: 280px; }
+}
+
+/* :user-invalid = pedio pou o xrhsths sumplhrwse kai den perna ton elegxo HTML5
+   (required, minlength, pattern, type=email h setCustomValidity). Ginetai kokkino. */
+.input:user-invalid,
+.select select:user-invalid { border-color: #f14668; }
